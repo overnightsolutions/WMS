@@ -1,0 +1,15 @@
+:root{--ink:#1d2528;--bg:#f3f1ec;--line:#cfcabd;--pri:#0d5c63;--warn:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+nav{display:flex;gap:4px;background:var(--ink);padding:8px;overflow-x:auto;position:sticky;top:0}
+nav button{background:none;color:#ddd;border:0;padding:10px 14px;font-size:16px;border-radius:6px}
+nav button.on{background:var(--pri);color:#fff}
+main{max-width:900px;margin:0 auto;padding:12px}
+section{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:12px}
+h2{margin:0 0 8px;font-size:18px}
+input,select,button.act{font-size:18px;padding:10px;border:1px solid var(--line);border-radius:6px;width:100%;margin:4px 0}
+button.act{background:var(--pri);color:#fff;border:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+.msg{padding:8px;border-radius:6px;margin-bottom:8px}.ok{background:#dff1e4}.err{background:#f9dedc;color:var(--warn)}
+.tbl{overflow-x:auto}
+button.sm{font-size:14px;padding:6px 10px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:6px;background:#fff}
+td select{font-size:14px;padding:4px;width:auto}

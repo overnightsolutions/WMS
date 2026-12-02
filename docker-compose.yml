@@ -1,0 +1,16 @@
+# Local rehearsal of the production setup:  docker compose up --build   ->  http://localhost:3001
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: dev-password, POSTGRES_DB: wms }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d wms"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    ports: ["3001:3001"]
+    environment:
+      DATABASE_URL: postgres://postgres:dev-password@db:5432/wms
+      JWT_SECRET: local-rehearsal-secret-change-me
+      NODE_ENV: production
+    depends_on: { db: { condition: service_healthy } }
+volumes: { pgdata: {} }
